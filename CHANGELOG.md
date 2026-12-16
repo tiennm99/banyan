@@ -4,6 +4,12 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+## [0.9.1] — 2026-12-16
+
+### Fixed
+- **Builds on current Hugo.** Hugo 0.156 removed `site.Languages` and `site.Data`, so the theme failed to build on newer releases. Icons now read data through `hugo.Data` where it exists, hreflang alternates come from the page's translations, and the `lang` attribute, RSS `<language>` and JSON-LD `inLanguage` use `locale` on Hugo 0.158+ (falling back to `languageCode`, then the language key). Hugo 0.154.5 stays the minimum.
+- `exampleSite` drops the deprecated `languageCode` key.
+
 ## [0.9.0] — 2026-11-20
 
 ### Changed

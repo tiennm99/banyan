@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ site.LanguageCode | default `en` }}" data-banyan-theme="{{ site.Params.colorTheme | default `banyan` }}">
+<html lang="{{ partialCached `lang-code.html` . }}" data-banyan-theme="{{ site.Params.colorTheme | default `banyan` }}">
   <head>
     {{- partial "head.html" . -}}
     {{- block "head_extra" . }}{{- end }}

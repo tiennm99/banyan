@@ -49,9 +49,9 @@
 <meta name="theme-color" content="{{ . }}" />
 {{- end }}
 {{- /* hreflang alternates for multi-language sites only. */ -}}
-{{- if gt (len site.Languages) 1 }}
-{{- range site.Languages }}
-<link rel="alternate" hreflang="{{ .Lang }}" href="{{ site.BaseURL }}{{ if not .Lang }}{{ else }}{{ .Lang }}/{{ end }}" />
+{{- if gt (len .AllTranslations) 1 }}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}" />
 {{- end }}
 <link rel="alternate" hreflang="x-default" href="{{ site.BaseURL }}" />
 {{- end }}

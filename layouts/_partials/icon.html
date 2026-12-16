@@ -1,5 +1,5 @@
 {{- $name := . -}}
-{{- $entry := index site.Data.icons $name -}}
+{{- $entry := index (partialCached "site-data.html" .) "icons" $name -}}
 {{- if $entry -}}
   {{- $path := printf "icons/%s/%s.svg" $entry.family $entry.slug -}}
   {{- with resources.Get $path -}}

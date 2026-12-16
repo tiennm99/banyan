@@ -1,0 +1,9 @@
+{{- /* Returns the language code for lang attributes. Hugo 0.158 replaced
+       languageCode with locale, while the theme still supports 0.154.5. */ -}}
+{{- $code := "" -}}
+{{- if ge hugo.Version "0.158.0" -}}
+  {{- $code = site.Language.Locale -}}
+{{- else -}}
+  {{- $code = site.Language.LanguageCode -}}
+{{- end -}}
+{{- return ($code | default site.Language.Lang | default "en") -}}

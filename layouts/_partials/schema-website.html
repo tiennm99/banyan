@@ -7,7 +7,7 @@
   "@type"    "WebSite"
   "name"     $name
   "url"      site.BaseURL
-  "inLanguage" (site.Language.LanguageCode | default site.LanguageCode | default "en")
+  "inLanguage" (partialCached "lang-code.html" .)
 -}}
 {{- with site.Params.bio -}}{{- $payload = merge $payload (dict "description" .) -}}{{- end -}}
 <script type="application/ld+json">{{ $payload | jsonify | safeJS }}</script>
